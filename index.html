@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPISTEME AI — Beyond Learning</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0369a1;
+      --ok: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand span {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .nav-btn.active,
+    .nav-btn:hover {
+      color: var(--text);
+      background: var(--card);
+      border-color: var(--border);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .preview-box {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .preview-meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .status {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--ok);
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">EPISTEME AI <span>— Beyond Learning</span></div>
+    <nav>
+      <button class="nav-btn active" data-tab="overview" type="button">Overview</button>
+      <button class="nav-btn" data-tab="evidence" type="button">Evidence Report</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="overview" class="panel active">
+      <h1>Adaptive Learning &amp; Evidence Tracking</h1>
+      <p>
+        Review learning milestones and export a clean, standard PDF evidence report for students without
+        malformed document streams or embedded scripts.
+      </p>
+      <button class="btn-primary" id="goToReportBtn" type="button">Open Student Evidence Report</button>
+    </section>
+
+    <section id="evidence" class="panel">
+      <h2>Student Evidence Report</h2>
+      <p>Enter student details below, preview the report summary, and download a valid PDF file.</p>
+
+      <div class="grid">
+        <div class="field">
+          <label for="studentName">Student ID / Name</label>
+          <input id="studentName" type="text" value="manojbv33" />
+        </div>
+        <div class="field">
+          <label for="courseName">Module / Course</label>
+          <input id="courseName" type="text" value="Applied Reasoning &amp; Evidence" />
+        </div>
+        <div class="field">
+          <label for="reportDate">Report Date</label>
+          <input id="reportDate" type="date" value="2026-12-12" />
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom: 18px;">
+        <label for="evidenceNotes">Evidence Summary</label>
+        <textarea id="evidenceNotes">Completed module assessments, verified lab submissions, and demonstrated consistent progress across practice checkpoints.</textarea>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="downloadPdfBtn" type="button">Download Evidence Report (PDF)</button>
+        <button class="btn-secondary" id="refreshPreviewBtn" type="button">Update Preview</button>
+      </div>
+
+      <div class="preview-box" id="reportPreview"></div>
+      <div class="status" id="statusMsg"></div>
+    </section>
+  </main>
+
+  <script>
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const panels = document.querySelectorAll(".panel");
+
+    function switchTab(tabId) {
+      navButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabId));
+      panels.forEach((panel) => panel.classList.toggle("active", panel.id === tabId));
+    }
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("goToReportBtn").addEventListener("click", () => {
+      switchTab("evidence");
+      renderPreview();
+    });
+
+    function getFormData() {
+      return {
+        student: document.getElementById("studentName").value.trim() || "student",
+        course: document.getElementById("courseName").value.trim() || "General Studies",
+        date: document.getElementById("reportDate").value || new Date().toISOString().slice(0, 10),
+        notes: document.getElementById("evidenceNotes").value.trim() || "No notes provided."
+      };
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\"/g, "&quot;");
+    }
+
+    function renderPreview() {
+      const data = getFormData();
+      document.getElementById("reportPreview").innerHTML = `
+        <div class="preview-meta">EPISTEME AI — Student Evidence Report • ${escapeHtml(data.date)}</div>
+        <div><strong>Student:</strong> ${escapeHtml(data.student)}</div>
+        <div><strong>Module:</strong> ${escapeHtml(data.course)}</div>
+        <div style="margin-top: 8px;"><strong>Summary:</strong> ${escapeHtml(data.notes)}</div>
+      `;
+    }
+
+    function sanitizeFilePart(value) {
+      return value
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]+/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^-|-$/g, "") || "student";
+    }
+
+    function escapePdfText(text) {
+      return String(text)
+        .replace(/[^\x20-\x7E]/g, " ")
+        .replace(/\\/g, "\\\\")
+        .replace(/\(/g, "\\(")
+        .replace(/\)/g, "\\)");
+    }
+
+    function wrapLines(text, maxChars) {
+      const words = String(text).split(/\s+/).filter(Boolean);
+      const lines = [];
+      let current = "";
+      for (const word of words) {
+        const next = current ? `${current} ${word}` : word;
+        if (next.length <= maxChars) {
+          current = next;
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function buildStandardPdfBlob(data) {
+      const bodyLines = [
+        "EPISTEME AI - Beyond Learning",
+        "Student Evidence Report",
+        "----------------------------------------",
+        `Student: ${data.student}`,
+        `Module:  ${data.course}`,
+        `Date:    ${data.date}`,
+        "",
+        "Evidence Summary:",
+        ...wrapLines(data.notes, 68)
+      ];
+
+      let streamOps = "BT\n/F1 12 Tf\n50 740 Td\n16 TL\n";
+      bodyLines.forEach((line, index) => {
+        if (index === 0) {
+          streamOps += `/F1 15 Tf\n(${escapePdfText(line)}) Tj\n/F1 11 Tf\n`;
+        } else {
+          streamOps += `T* (${escapePdfText(line)}) Tj\n`;
+        }
+      });
+      streamOps += "ET";
+
+      const contentStream = `<< /Length ${streamOps.length} >>\nstream\n${streamOps}\nendstream`;
+
+      const objects = [
+        "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+        "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+        "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n",
+        "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
+        `5 0 obj\n${contentStream}\nendobj\n`
+      ];
+
+      let pdf = "%PDF-1.4\n";
+      const offsets = [0];
+
+      for (const obj of objects) {
+        offsets.push(pdf.length);
+        pdf += obj;
+      }
+
+      const xrefStart = pdf.length;
+      pdf += `xref\n0 ${objects.length + 1}\n`;
+      pdf += "0000000000 65535 f \n";
+      for (let i = 1; i < offsets.length; i++) {
+        pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+      }
+
+      pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+      return new Blob([pdf], { type: "application/pdf" });
+    }
+
+    document.getElementById("refreshPreviewBtn").addEventListener("click", renderPreview);
+
+    document.getElementById("downloadPdfBtn").addEventListener("click", () => {
+      renderPreview();
+      const data = getFormData();
+      const safeStudent = sanitizeFilePart(data.student);
+      const safeDate = sanitizeFilePart(data.date);
+      const fileName = `episteme-evidence-report-${safeStudent}-${safeDate}.pdf`;
+
+      const blob = buildStandardPdfBlob(data);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      document.getElementById("statusMsg").textContent = `Downloaded ${fileName}`;
+    });
+
+    renderPreview();
+  </script>
+</body>
+</html>
